@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>yolo小白 · Edge AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6ee;color:#102c2b;font:16px/1.8 system-ui,"Microsoft Yahei",sans-serif}main{max-width:1080px;margin:auto;padding:0 5%}nav,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}nav,footer{padding:24px 0}a{color:inherit;text-underline-offset:5px}a:hover{color:#00836e}small,button,nav,footer{font:600 14px/1.6 ui-monospace,monospace;letter-spacing:.04em}section{border-top:1px solid #a4b4ab;padding:50px 0}h1{font-size:clamp(46px,8vw,94px);line-height:1.12;letter-spacing:-.06em;margin:20px 0}h2{font-size:clamp(24px,3vw,35px);line-height:1.4;margin:12px 0}p{max-width:630px}em{color:#00796a;font-style:normal}#resolution{background:#103531;color:#f7f9ec;padding:clamp(20px,4vw,46px);display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:center}button{background:none;color:inherit;border:1px solid #97b7aa;padding:7px 15px;cursor:pointer}button[aria-pressed=true]{background:#d2fa74;color:#103531}output{display:block;color:#d2fa74;font:600 36px monospace;margin-top:25px}.grid{aspect-ratio:1;border:1px solid #7fa39d;background:linear-gradient(#ffffff19 1px,transparent 1px),linear-gradient(90deg,#ffffff19 1px,transparent 1px);background-size:5% 5%}#box{width:65%;height:65%;border:2px solid #d2fa74;background:#c5ff5722;color:#d2fa74;padding:8px;transition:.25s}article{margin:26px 0}footer{border-top:1px solid #a4b4ab}@media(max-width:660px){#resolution{grid-template-columns:1fr}.grid{width:85%;margin:auto}section{padding:30px 0}}
+</style>
+<main><nav><b>yolo小白 / 个人主页</b><a href="https://github.com/lll082419">GitHub ↗</a></nav>
+<section><small>EDGE AI / EFFICIENT OBJECT DETECTION</small><h1>yolo<em>小白</em></h1>
+<h2>让视觉模型在手机上跑得更好。</h2><p>我研究结构化剪枝与定位蒸馏、混合精度量化和航拍小目标检测。在 Android 真机上，我追踪耗时最高的算子，比较不同模型的定位精度、峰值内存和推理延迟。</p>
+<p lang="en">I study computer vision on mobile devices, from training compact detectors in PyTorch to measuring inference with MNN and ONNX Runtime.</p></section>
+<section id="resolution"><div><small>01 / YOLO · INPUT EXPLORER</small><h2>输入缩小了多少？</h2><p>同一张图送入模型前，调整输入边长，看看像素总量如何变化。右图以 640 × 640 为基准。</p>
+<button aria-pressed="true" data-n="416">416 px</button> <button aria-pressed="false" data-n="640">640 px</button>
+<output aria-live="polite">173,056 px</output><p id="ratio">像素减少 57.75%</p><small>仅演示输入面积变化。实际提速和精度需要在设备上测量。</small></div><div class="grid" aria-hidden="true"><div id="box">416 × 416</div></div></section>
+<section><small>02 / PROJECT NOTES</small><article><h2>YOLO 端侧推理对比</h2><p>固定 YOLOv8n 权重和验证图片，对比两种输入尺寸下的模型体积和检测精度。除了记录前向推理耗时的中位数，我也看第 95 百分位，了解较慢的那部分请求需要多久。</p><small>PYTHON · PYTORCH · ONNX RUNTIME · MNN</small></article>
+<article><h2>VisDrone · 航拍小目标检测</h2><p>当整图缩放让行人只剩几个像素时，怎样保留细节？我对比高分辨率特征层与切片推理，检查密集区域的漏检、切片边缘的重复框，以及额外的推理开销。</p><small>YOLOv8 · P2 · SAHI</small></article><article><h2>应急物资调度系统</h2><p>物资有限时，哪些请求优先处理？这项课程设计把道路连通性、库存和需求紧急程度放在一起考虑。C++ 负责图搜索和队列处理，Java 通过 JNI 调用算法并在地图上展示调度结果。</p><small>C++20 · JAVA · JNI</small></article></section>
+<footer><span>yolo小白</span><a href="https://github.com/lll082419?tab=repositories">公开仓库 ↗</a></footer></main>
+<script>
+const buttons=document.querySelectorAll('button'),box=document.querySelector('#box');
+buttons.forEach(b=>b.onclick=()=>{
+ const n=Number(b.dataset.n);
+ buttons.forEach(x=>x.setAttribute('aria-pressed',String(b===x)));
+ box.style.width=box.style.height=n/640*100+'%';
+ box.textContent=n+' × '+n;
+ document.querySelector('output').textContent=(n*n).toLocaleString('en-US')+' px';
+ document.querySelector('#ratio').textContent=n===640?'基准输入 · 100%':'像素减少 57.75%';
+});
+</script></html>
+
